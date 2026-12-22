@@ -1,0 +1,378 @@
+{
+ "app": {
+  "name": "Hishab",
+  "label": "Sample expense app with made-up data",
+  "idea": "A daily expense app that tells people what they can still spend today."
+ },
+ "before": "screens/before.html",
+ "versions": [
+  {
+   "name": "Dhaka morning",
+   "file": "screens/today.html",
+   "short": "Real street photo, one clear number",
+   "fits": [
+    "personal",
+    "young",
+    "adult",
+    "all"
+   ],
+   "why": "The old screen shows three equal totals, so people must work out what they can spend. This gives the answer and feels like the user’s own city.",
+   "changes": [
+    "Lead with one real Dhaka photo instead of a gradient",
+    "Show one daily amount in place of three equal boxes",
+    "Cut four buttons to one, and use small photos in the list"
+   ],
+   "tradeoff": "The photo adds loading time, so slow internet gets the version without it.",
+   "art": "Rickshaw street photo, lunch plate and rickshaw thumbnails",
+   "motion": "The photo settles, light sweeps across, digits roll up, the ring draws and the list sheet springs in"
+  },
+  {
+   "name": "Quick add",
+   "file": "screens/quick.html",
+   "short": "Tap a category: the picture rolls in",
+   "fits": [
+    "old",
+    "newbie",
+    "small",
+    "shared",
+    "mid",
+    "slow",
+    "vision"
+   ],
+   "why": "People open an expense app most often to write something down. This starts with that job and uses words and large keys.",
+   "changes": [
+    "Open on the amount and keypad",
+    "Tap a category and its picture rolls in",
+    "The save button turns into a clear Saved and undo state"
+   ],
+   "tradeoff": "Past spending is one step away.",
+   "art": "Clay lunch plate and rickshaw photos, drawn bill and family icons",
+   "motion": "Working component animation: category icon pops, picture rolls in, keys press, save button changes state"
+  },
+  {
+   "name": "Month journey",
+   "file": "screens/month.html",
+   "short": "The month drawn as a road trip",
+   "fits": [
+    "money",
+    "work",
+    "learn",
+    "global"
+   ],
+   "why": "The old category list hides the pattern. This says how long the money must last, then shows what used it.",
+   "changes": [
+    "Turn the month into a plain-language headline",
+    "Draw total spending as a road the rickshaw travels",
+    "Mark the costly stops and compare categories with bars"
+   ],
+   "tradeoff": "It holds more information, so new users may need longer.",
+   "art": "Original rickshaw drawing on a road made from real totals",
+   "motion": "Motion graphic: the road draws itself while the rickshaw drives to today, passing the costly stops"
+  }
+ ],
+ "palettes": [
+  {
+   "name": "Morning mist",
+   "why": "Deep leaf green and misty lime, taken from the street photo. No local wallet in this check owns it.",
+   "fits": [
+    "personal",
+    "bd",
+    "adult",
+    "health"
+   ],
+   "light": {
+    "bg": "#f7f8e9",
+    "surface": "#ffffff",
+    "text": "#0c2620",
+    "muted": "#4a6058",
+    "accent": "#0f4a3c",
+    "onAccent": "#ffffff",
+    "tint": "#e4efb0",
+    "line": "#d8dfc4",
+    "hero": "#0f4a3c",
+    "onHero": "#f8fbdc",
+    "pop": "#e6ff63",
+    "pop2": "#ff8a66"
+   },
+   "dark": {
+    "bg": "#081713",
+    "surface": "#12271f",
+    "text": "#f0f7e0",
+    "muted": "#a9bfb2",
+    "accent": "#e6ff63",
+    "onAccent": "#0c2620",
+    "tint": "#24483a",
+    "line": "#29443a",
+    "hero": "#0f4a3c",
+    "onHero": "#f8fbdc",
+    "pop": "#e6ff63",
+    "pop2": "#ff8a66"
+   }
+  },
+  {
+   "name": "Acid night",
+   "why": "Electric yellow-green with violet and coral. Close to the boldest gallery work.",
+   "fits": [
+    "teen",
+    "young",
+    "social"
+   ],
+   "light": {
+    "bg": "#f7f8ee",
+    "surface": "#ffffff",
+    "text": "#12150b",
+    "muted": "#565b49",
+    "accent": "#12150b",
+    "onAccent": "#d9ff3f",
+    "tint": "#e8f6ae",
+    "line": "#dcdfcd",
+    "hero": "#d9ff3f",
+    "onHero": "#12150b",
+    "pop": "#8a5cff",
+    "pop2": "#ff7a5c"
+   },
+   "dark": {
+    "bg": "#0c0e08",
+    "surface": "#1a1d14",
+    "text": "#f6f9e8",
+    "muted": "#b4baa2",
+    "accent": "#d9ff3f",
+    "onAccent": "#12150b",
+    "tint": "#343c17",
+    "line": "#363b29",
+    "hero": "#d9ff3f",
+    "onHero": "#12150b",
+    "pop": "#8a5cff",
+    "pop2": "#ff7a5c"
+   }
+  },
+  {
+   "name": "River cyan",
+   "why": "Bright turquoise with lemon and coral. Fresh, young and very visible.",
+   "fits": [
+    "young",
+    "social",
+    "shop",
+    "learn"
+   ],
+   "light": {
+    "bg": "#effbfa",
+    "surface": "#ffffff",
+    "text": "#04211f",
+    "muted": "#45625f",
+    "accent": "#046a66",
+    "onAccent": "#ffffff",
+    "tint": "#c3f3ef",
+    "line": "#cbe5e2",
+    "hero": "#1fd3c6",
+    "onHero": "#04211f",
+    "pop": "#fff06a",
+    "pop2": "#ff7d5c"
+   },
+   "dark": {
+    "bg": "#041615",
+    "surface": "#0d2624",
+    "text": "#e8fbf9",
+    "muted": "#9dbdb9",
+    "accent": "#1fd3c6",
+    "onAccent": "#04211f",
+    "tint": "#10433f",
+    "line": "#214340",
+    "hero": "#1fd3c6",
+    "onHero": "#04211f",
+    "pop": "#fff06a",
+    "pop2": "#ff7d5c"
+   }
+  },
+  {
+   "name": "Cobalt butter",
+   "why": "Familiar finance blue turned up loud, with butter yellow and pink. Blue is common, so this is the safer choice.",
+   "fits": [
+    "money",
+    "work",
+    "global",
+    "learn"
+   ],
+   "light": {
+    "bg": "#f4f5ff",
+    "surface": "#ffffff",
+    "text": "#0d1033",
+    "muted": "#51557a",
+    "accent": "#2a35f0",
+    "onAccent": "#ffffff",
+    "tint": "#dde0ff",
+    "line": "#d3d7f2",
+    "hero": "#2a35f0",
+    "onHero": "#ffffff",
+    "pop": "#ffe55c",
+    "pop2": "#ffa3d3"
+   },
+   "dark": {
+    "bg": "#0a0c22",
+    "surface": "#171a3a",
+    "text": "#eff0ff",
+    "muted": "#aeb3dc",
+    "accent": "#ffe55c",
+    "onAccent": "#0d1033",
+    "tint": "#2b3080",
+    "line": "#333868",
+    "hero": "#3a45ff",
+    "onHero": "#ffffff",
+    "pop": "#ffe55c",
+    "pop2": "#ffa3d3"
+   }
+  },
+  {
+   "name": "Clay plate",
+   "why": "Dark fired clay with mint and egg yellow, taken from the lunch photo. Warm and grown-up.",
+   "fits": [
+    "mid",
+    "adult",
+    "work"
+   ],
+   "light": {
+    "bg": "#fdf4ee",
+    "surface": "#ffffff",
+    "text": "#2b110a",
+    "muted": "#72544a",
+    "accent": "#7a2a18",
+    "onAccent": "#ffffff",
+    "tint": "#f6dccf",
+    "line": "#ead5ca",
+    "hero": "#7a2a18",
+    "onHero": "#fff3ea",
+    "pop": "#a8f0cb",
+    "pop2": "#ffcf4a"
+   },
+   "dark": {
+    "bg": "#190b07",
+    "surface": "#2a1610",
+    "text": "#fff0e8",
+    "muted": "#d0afa3",
+    "accent": "#a8f0cb",
+    "onAccent": "#0f2a1e",
+    "tint": "#55291c",
+    "line": "#4c2f26",
+    "hero": "#7a2a18",
+    "onHero": "#fff3ea",
+    "pop": "#a8f0cb",
+    "pop2": "#ffcf4a"
+   }
+  },
+  {
+   "name": "Clear sun",
+   "why": "Pure yellow and black. The strongest contrast here, good in sunlight.",
+   "fits": [
+    "old",
+    "vision",
+    "sun",
+    "newbie"
+   ],
+   "light": {
+    "bg": "#ffffff",
+    "surface": "#ffffff",
+    "text": "#000000",
+    "muted": "#3d3d3d",
+    "accent": "#000000",
+    "onAccent": "#ffffff",
+    "tint": "#fff0a0",
+    "line": "#8a8a8a",
+    "hero": "#ffe100",
+    "onHero": "#000000",
+    "pop": "#ff6b3d",
+    "pop2": "#ffffff"
+   },
+   "dark": {
+    "bg": "#000000",
+    "surface": "#161616",
+    "text": "#ffffff",
+    "muted": "#d0d0d0",
+    "accent": "#ffe100",
+    "onAccent": "#000000",
+    "tint": "#4a4200",
+    "line": "#777777",
+    "hero": "#ffe100",
+    "onHero": "#000000",
+    "pop": "#ff6b3d",
+    "pop2": "#ffffff"
+   }
+  }
+ ],
+ "profile": {
+  "market": "bd",
+  "audience": "all",
+  "age": [
+   "young",
+   "adult"
+  ],
+  "mode": "personal",
+  "needs": []
+ },
+ "research": {
+  "date": "22 December 2026",
+  "points": [
+   {
+    "text": "Dribbble: the popular expense shots lean on violet headers, white cards, black buttons and donut charts. The ones that stand out commit to a full field of color.",
+    "source": "Dribbble search",
+    "url": "https://dribbble.com/search/expense-tracker-app"
+   },
+   {
+    "text": "Behance: many covers go black with one hot accent. The fresher ones use huge type, clashing lime and violet, or a real textured surface.",
+    "source": "Behance search",
+    "url": "https://www.behance.net/search/projects/budget%20ui%20design"
+   },
+   {
+    "text": "Awwwards: finance sites use few words, very large type and one dramatic object.",
+    "source": "Awwwards finance",
+    "url": "https://www.awwwards.com/inspiration_search/finance/"
+   },
+   {
+    "text": "bKash is known by its pink.",
+    "source": "Brandfetch",
+    "url": "https://brandfetch.com/bkash.com"
+   },
+   {
+    "text": "Nagad uses red and orange.",
+    "source": "Logo.dev",
+    "url": "https://www.logo.dev/search/brands/nagad.com.bd"
+   }
+  ],
+  "decision": "The first page of each gallery showed almost no everyday local life. That is the opening: real Dhaka photos, one strong color field, very large numbers, and motion that explains money."
+ },
+ "avoid": [
+  {
+   "name": "bKash",
+   "hex": "#e2136e"
+  },
+  {
+   "name": "Nagad",
+   "hex": "#f26522"
+  },
+  {
+   "name": "Nagad",
+   "hex": "#f7941d"
+  },
+  {
+   "name": "Nagad",
+   "hex": "#ed1c24"
+  },
+  {
+   "name": "Wise",
+   "hex": "#9fe870"
+  },
+  {
+   "name": "Cash App",
+   "hex": "#00d54b"
+  }
+ ],
+ "credits": [
+  {
+   "text": "Dhaka street and rickshaws by Najmul Hoque, Pexels",
+   "url": "https://www.pexels.com/photo/rickshaws-driving-behind-the-car-on-the-street-among-the-trees-15108004/"
+  },
+  {
+   "text": "Lunch on clay plates by Zahid Tushar, Pexels",
+   "url": "https://www.pexels.com/photo/traditional-bangladeshi-meal-served-on-clay-plates-41359283/"
+  }
+ ]
+}

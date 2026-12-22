@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>__TITLE__</title>
+<meta name="description" content="A redesign comparison studio for a mobile app screen. The old design sits on the left and switchable redesigns on the right, with color palettes, an app user profile, live readability checks and a prompt to copy. Also a before and after viewer or design picker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Hind+Siliguri:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#19191b);--ink:light-dark(#141416,#f3f3f1);--soft:light-dark(#5a5a60,#b1b1b6);--rule:light-dark(#d8d8d6,#3b3b40);--stage:light-dark(#cfcfcb,#0c0c0d);--bad:light-dark(#b3261e,#ff9b92);--good:light-dark(#17663a,#7fd6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{font-size:clamp(100%,94% + .4vw,118%);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Figtree,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.4rem);line-height:1.05;font-weight:800;margin:0}h2{font-size:1.25rem;line-height:1.2;margin:0 0 12px}h3{font-size:0.9375rem;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:68ch}ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+button,select,textarea,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 14px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);cursor:pointer;text-align:left}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #2f6fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.soft{color:var(--soft);font-size:0.875rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:18px max(16px,3vw);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}header p{margin:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.left{background:var(--stage);padding:18px max(16px,3vw) 28px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:auto}
+figure{margin:0}figcaption{font-weight:600;min-height:52px;line-height:1.3}figcaption span{display:block;font-weight:400;font-size:0.875rem;color:var(--soft)}
+.ph{position:relative;overflow:hidden;border-radius:26px;border:6px solid #111;background:#fff;margin:auto}
+.ph iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}
+#swap{display:none}
+aside{padding:20px;border-left:1px solid var(--rule)}aside section{margin-bottom:28px}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pal button{padding:8px;line-height:1.25;font-size:0.9375rem}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline}#points{margin-top:6px}a{color:inherit}
+.sw{display:flex;height:34px;border-radius:5px;overflow:hidden;margin-bottom:6px;border:1px solid #0002}.sw i{flex:1}
+.own{display:flex;align-items:center;gap:10px;margin-top:10px}.own input{width:56px;height:44px;padding:2px;border:1.5px solid var(--rule);border-radius:8px;background:none}
+#checks{list-style:none;padding:0}#checks b{font-weight:600}.ok b{color:var(--good)}.no b{color:var(--bad)}
+.wide{padding:32px max(16px,3vw);display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--rule)}
+textarea{width:100%;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);padding:12px;font-size:1rem}#prompt{height:330px;font-size:0.875rem;line-height:1.45}
+#copy{background:var(--ink);color:var(--bg);font-weight:600;border-color:var(--ink);padding-inline:22px}
+.two{padding:0;list-style:none}.two li{display:grid;grid-template-columns:120px 1fr;gap:10px;font-size:0.9375rem}.two b{font-weight:600}#mode{font-size:1.375rem;font-weight:800;line-height:1.2}
+#rules{padding:0;list-style:none}#rules li{display:grid;grid-template-columns:84px 1fr;gap:10px;font-size:0.9375rem}#rules b{font-weight:600}#warn{color:var(--bad);font-weight:600}
+@media(max-width:1080px){main{grid-template-columns:1fr}aside{border:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}}
+@media(max-width:700px){.wide,aside{grid-template-columns:1fr}#swap{display:flex}.phones{grid-template-columns:1fr}.phones[data-show=old] #fnew,.phones[data-show=new] #fold{display:none}}
+</style>
+<header><h1 id="title"></h1><p class="soft" id="idea"></p></header>
+<main>
+<div class="left">
+ <div class="bar" id="versions" role="group" aria-label="Redesign version"></div>
+ <div class="bar" id="moves"><div class="row" id="motion" role="group" aria-label="Motion"></div><button id="replay">Replay animation</button></div>
+ <div class="bar" id="swap" role="group" aria-label="Which screen to show"></div>
+ <div class="phones" data-show="new">
+  <figure id="fold"><figcaption>Old design<span>Shown as it was</span></figcaption><div class="ph"><iframe id="old" title="Old design" sandbox="allow-same-origin"></iframe></div></figure>
+  <figure id="fnew"><figcaption id="newcap"></figcaption><div class="ph"><iframe id="new" title="Redesign" sandbox="allow-same-origin"></iframe></div></figure>
+ </div>
+</div>
+<aside>
+ <section><h2>Color palette</h2><div class="pal" id="palettes"></div>
+  <div class="own"><input type="color" id="own" value="#7a3cff"><label for="own">Use my own main color</label></div><p id="palwhy" style="margin-top:12px"></p><details id="research"><summary>What the market looks like</summary><ul id="points"></ul><p id="decision"></p><p class="soft" id="rdate"></p></details><p class="soft" id="credits"></p></section>
+ <section><h2>Try real conditions</h2>
+  <div class="row" id="theme" role="group" aria-label="Light or dark"></div><br><div class="row" id="lang" role="group" aria-label="Language"></div><br>
+  <div class="row" id="text" role="group" aria-label="Text size"></div><br><div class="row" id="width" role="group" aria-label="Screen width"></div><br><div class="row" id="art" role="group" aria-label="Images"></div></section>
+ <section><h2>Checks on this combination</h2><ul id="checks" aria-live="polite"></ul></section>
+ <section><h2>What this version changes</h2><p id="why"></p><ul id="changes"></ul><p id="trade" class="soft"></p></section>
+</aside>
+</main>
+<div class="wide">
+ <section><h2>Who is this app for?</h2><p class="soft">Changing this updates the design approach, language, text size, best match and prompt. The three versions stay the same until you copy the prompt and ask for new ones.</p><div id="profile"></div>
+  <h3>Design approach</h3><p id="mode"></p><ul id="approach" class="two"></ul><h3>Rules for this profile</h3><p id="warn"></p><ul id="rules"></ul></section>
+ <section><h2>Take it forward</h2>
+  <div class="row" id="next" role="group" aria-label="Next step"></div>
+  <h3><label for="note">Anything to change?</label></h3><textarea id="note" rows="2" placeholder="Make the add button bigger"></textarea>
+  <h3><label for="prompt">Your prompt</label></h3><textarea id="prompt" readonly></textarea>
+  <div class="row" style="align-items:center;margin-top:10px"><button id="copy">Copy prompt</button><span id="said" role="status"></span></div></section>
+</div>
+<script id="studio-data" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('studio-data').textContent),$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const GROUPS={
+ market:{t:'Where are they?',o:{bd:'Bangladesh',global:'Global',both:'Both'}},
+ audience:{t:'Who uses it?',o:{women:'Mostly women',men:'Mostly men',all:'Everyone'}},
+ age:{t:'Age range (pick any)',multi:1,min:1,o:{u13:'Under 13',teen:'13–17',young:'18–24',adult:'25–44',mid:'45–64',old:'65+'}},
+ mode:{t:'What kind of app?',o:{personal:'Personal',social:'Social',shop:'Shopping',money:'Money',health:'Health',learn:'Learning',work:'Work'}},
+ needs:{t:'Real-life conditions (pick any)',multi:1,o:{slow:'Slow internet',sun:'Used outdoors',small:'Small phones',shared:'Shared phone',vision:'Low vision',newbie:'New to smartphones'}}};
+const NEXT={build:'Build this version',refine:'Refine it once more',more:'Show 3 new versions',flow:'Design the other screens'};
+const VIEW={theme:{light:'Light',dark:'Dark'},lang:{en:'English',bn:'বাংলা'},text:{100:'Normal text',115:'Large text',130:'Extra large'},width:{320:'320 px',360:'360 px',390:'390 px',430:'430 px',768:'Tablet'},motion:{on:'Motion on',off:'Motion off'},art:{full:'Full images',lite:'Fewer images'}};
+/* Order settles conflicts: safety, access, clarity, local, style. */
+const has=(p,k,v)=>Array.isArray(p[k])?p[k].includes(v):p[k]===v;
+function rulesFor(p){
+ const h=(k,...v)=>v.some(x=>has(p,k,x)),r=[],w=[],add=(c,l,t)=>c&&r.push([l,t]),kid=h('age','u13'),minor=h('age','u13','teen'),grown=h('age','young','adult','mid','old');
+ add(kid,'Safety','Under 13: ask for a parent’s consent, collect as little data as possible, and use no ads or outside links.');
+ add(minor&&h('mode','social'),'Safety','Minors: private profile by default, no messages from strangers, easy block and report.');
+ add(minor&&h('mode','money','shop'),'Safety','Minors: an adult approves every payment.');
+ add(h('mode','social')&&!minor,'Safety','Show who can see a post before it is shared. Keep block and report one tap away.');
+ add(h('mode','money'),'Safety','Show amount, fee and receiver before confirming, then a clear receipt.');
+ add(h('mode','health'),'Safety','Say what is general information and when to see a doctor. Never use color alone for a warning.');
+ add(h('needs','shared'),'Safety','Shared phone: app lock, hidden amounts and private notification text.');
+ add(h('audience','women')&&h('mode','social','health','personal'),'Safety','Give discreet notifications and clear control over photo, phone number and location.');
+ add(h('needs','vision')||h('age','old'),'Access','Large text by default, strong contrast, and layouts that survive 130% text.');
+ add(h('needs','newbie')||h('age','old')||kid,'Access','Put a word beside every icon. Use visible buttons, not hidden swipes.');
+ add(h('needs','sun'),'Access','Outdoors: use the light theme and the strongest contrast palette.');
+ add(h('needs','small'),'Access','Design at 320 px first and keep the main action within thumb reach.');
+ add(h('needs','vision')||h('age','old'),'Access','Keep motion off by default and never make an animation carry meaning alone.');
+ add(h('needs','slow'),'Clarity','Show saved content first, use small vector images, and queue actions made offline.');
+ add(h('mode','personal'),'Clarity','Open on today. Show one useful answer before any menu.');
+ add(h('mode','social'),'Clarity','Put people and their content first. Keep the interface quiet around them.');
+ add(h('mode','shop'),'Clarity','Show full price, delivery cost and return terms before checkout.');
+ add(h('mode','learn'),'Clarity','One short task per screen, with progress that never punishes a missed day.');
+ add(h('mode','work'),'Clarity','Fit more on screen, keep the last place, and make repeated tasks fast.');
+ add(kid&&grown,'Clarity','Children and adults together: use separate child and adult modes, not one compromise screen.');
+ add(h('age','teen','young')&&h('age','old')&&!kid,'Clarity','Wide age range: keep one simple layout and put extra tools behind a labeled button.');
+ add(h('market','bd'),'Local','Bangla first with an English switch, ৳ with lakh grouping, and local phone number format.');
+ add(h('market','bd')&&h('mode','shop','money'),'Local','Support the wallets people already use, and cash on delivery for shopping.');
+ add(h('market','global'),'Local','Follow the phone’s language, currency, date format and reading direction.');
+ add(h('market','both'),'Local','Ask for language once. Keep language, currency and region as separate settings.');
+ add(!h('audience','all'),'Style','Let real needs and photos reflect the audience. Do not pick colors by gender.');
+ add(h('audience','all'),'Style','Use neutral wording and show a mix of people. Ask gender only if a feature needs it.');
+ if(kid&&!grown&&h('mode','work'))w.push('A work app only for children is unusual. Check the age or app type.');
+ if(kid&&!grown&&h('mode','social','money'))w.push('Children cannot use this alone. Add a parent or guardian to the design.');
+ const o=['Safety','Access','Clarity','Local','Style'];r.sort((a,b)=>o.indexOf(a[0])-o.indexOf(b[0]));
+ return{rules:r,warn:w,view:{lang:p.market==='bd'?'bn':'en',text:h('needs','vision')?'130':h('age','old')?'115':'100',width:h('needs','small')?'320':'390',motion:h('needs','vision')||h('age','old')?'off':'on',art:h('needs','slow')?'lite':'full',...(h('needs','sun')?{theme:'light'}:{})}};
+}
+const MODES={personal:['Warm companion',3,'One useful answer for today','Pictures from the user’s own world','A small welcome, then quick feedback','Dashboards nobody asked for'],social:['Stage for people',4,'People and what they made','User content first','Lively reactions to taps','A loud interface that fights the content'],shop:['Shop window',4,'The product, shown large','Real product photos','Product moves to cart, clear progress','Fake urgency and hidden costs'],money:['Confident guide',3,'One number and what it means','Real life or clear drawings','Motion explains a change, then stops','Confetti on spending or a casino feeling'],health:['Calm helper',2,'The next safe step','Gentle, honest pictures','Slow and minimal','Alarm colors as decoration, or guilt'],learn:['Playful coach',4,'One small task','Original characters or drawings','Rewards effort and shows progress','Punishing missed days'],work:['Sharp tool',2,'The task list or data','Almost none','Instant state changes only','Big pictures that push work down']};
+const LOUD=['','Very quiet','Quiet','Balanced','Bold','Very bold'],STYLE=['','One soft color field and clear type','One soft color field and clear type','One strong color field and one very large element','Strong clashing colors and huge headlines','Strong clashing colors and huge headlines'];
+function approachFor(p){const m=MODES[p.mode],h=(k,...v)=>v.some(x=>p[k].includes(x));let e=m[1];if(h('age','u13','teen','young')&&!h('age','mid','old'))e++;if(h('age','old')||h('needs','vision'))e--;e=Math.max(1,Math.min(e,['health','work'].includes(p.mode)?3:p.mode==='money'?4:5));
+ return{name:m[0],energy:e,loud:LOUD[e],rows:[['Leads with',m[2]],['Look',STYLE[e]],['Pictures',h('needs','slow')?m[3]+', kept small':m[3]],['Motion',h('age','old')||h('needs','vision')?'Off by default, instant feedback only':m[4]],['Avoid',m[5]],['Serious moments','Payments, errors and warnings stay calm']]}}
+const tags=p=>[p.market,p.audience,p.mode,...p.age,...p.needs];
+const best=(list,p)=>{const t=tags(p),s=list.map(x=>(x.fits||[]).filter(f=>t.includes(f)).length),m=Math.max(...s);return m?s.indexOf(m):0};
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const con=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const on=c=>con(c,'#ffffff')>=con(c,'#111111')?'#ffffff':'#111111';
+let S={v:0,pal:0,own:'',theme:'light',lang:'en',text:'100',width:'390',motion:'on',art:'full',next:'build',note:'',show:'new',profile:structuredClone(D.profile)};
+Object.assign(S,rulesFor(S.profile).view);S.v=best(D.versions,S.profile);S.pal=best(D.palettes,S.profile);
+const KEY='studio3:'+D.app.name;
+const colors=()=>{const c={...D.palettes[S.pal][S.theme]};if(S.own){c.accent=c.hero=S.own;c.onAccent=c.onHero=on(S.own)}return c};
+function contrastChecks(c){return[['Main text on background',con(c.text,c.bg),4.5],['Main text on cards',con(c.text,c.surface),4.5],['Quiet text on background',con(c.muted,c.bg),4.5],['Quiet text on cards',con(c.muted,c.surface),4.5],['Text on tint',con(c.text,c.tint),4.5],['Button text',con(c.onAccent,c.accent),4.5],['Text on the main color',con(c.onHero,c.hero),4.5],['Buttons against background',con(c.accent,c.bg),3]]}
+const lab=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4),f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116,x=f((.4124*r+.3576*g+.1805*b)/.9505),y=f(.2126*r+.7152*g+.0722*b),z=f((.0193*r+.1192*g+.9505*b)/1.089);return[116*y-16,500*(x-y),200*(y-z)]};
+const clash=c=>(D.avoid||[]).find(a=>Math.hypot(...lab(a.hex).map((v,i)=>v-lab(c.hero)[i]))<25);
+function splitText(d){const out=[],r=d.createRange(),w=d.createTreeWalker(d.body,4);let n;while(n=w.nextNode()){if(n.parentElement.closest('svg,style'))continue;for(const m of n.data.matchAll(/\S+/g)){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const c=[...r.getClientRects()];if(c.some(x=>Math.abs(x.top-c[0].top)>5))out.push('“'+m[0].slice(0,24)+'” is split across lines')}}
+ for(const e of d.querySelectorAll('.fit')){const f=parseFloat(getComputedStyle(e).fontSize);if(e.getBoundingClientRect().height>f*1.8||e.scrollWidth>e.clientWidth+2)out.push('“'+e.textContent.slice(0,24)+'” does not fit on one line')}return out}
+function layoutProblems(){const d=$('new').contentDocument,out=[];if(!d?.body)return out;out.push(...splitText(d));const W=d.documentElement.clientWidth;
+ for(const e of d.body.querySelectorAll('*')){if(e.matches('svg text')){if(parseFloat(getComputedStyle(e).fontSize)*e.getScreenCTM().a<11.5)out.push('“'+e.textContent.slice(0,24)+'” is too small to read');continue}if(e.closest('[data-scroll],.art,svg'))continue;if([...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&parseFloat(getComputedStyle(e).fontSize)<11.5)out.push('“'+e.textContent.trim().slice(0,24)+'” is too small to read');const r=e.getBoundingClientRect(),n=(e.innerText||e.getAttribute('aria-label')||e.tagName).trim().slice(0,24);if(!r.width)continue;
+  if(r.right>W+1||r.left<-1||e.scrollWidth>e.clientWidth+1&&e.clientWidth&&e.children.length===0)out.push('“'+n+'” does not fit');
+  if(e.matches('button,a,input')&&(r.width<43.5||r.height<43.5))out.push('“'+n+'” is hard to tap')}
+ return[...new Set(out)]}
+function paint(){const d=$('new').contentDocument;if(!d?.body)return;const c=colors(),e=d.documentElement;for(const k in c)e.style.setProperty('--'+k,c[k]);e.style.setProperty('--scale',S.text/100);e.style.colorScheme=S.theme;e.lang=S.lang;e.classList.toggle('still',S.motion==='off');e.classList.toggle('lite',S.art==='lite');
+ d.querySelectorAll('[data-bn]').forEach(x=>{x.dataset.en??=x.textContent;x.textContent=x.dataset[S.lang]});
+ const a=contrastChecks(c).filter(x=>x[1]<x[2]),l=layoutProblems();
+ $('checks').innerHTML=(a.length?a.map(x=>`<li class="no"><b>Hard to read:</b> ${x[0]} is ${x[1].toFixed(1)}:1, needs ${x[2]}:1</li>`).join(''):'<li class="ok"><b>Readable:</b> all color pairs pass</li>')+(l.length?l.slice(0,5).map(x=>`<li class="no"><b>Fix:</b> ${esc(x)}</li>`).join(''):'<li class="ok"><b>Fits:</b> nothing is cut off or too small to tap</li>')+`<li><b>Text size now:</b> body ${Math.round(parseFloat(getComputedStyle(e).fontSize))} px, largest ${Math.round(Math.max(...[...d.body.querySelectorAll('h1,h2,p,span')].map(x=>parseFloat(getComputedStyle(x).fontSize))))} px</li>`+(clash(c)?`<li class="no"><b>Looks familiar:</b> the main color is close to ${esc(clash(c).name)}</li>`:D.avoid?'<li class="ok"><b>Distinct:</b> not close to the brand colors checked</li>':'')+(D.versions[S.v].noBangla&&S.lang==='bn'?'<li class="no"><b>Missing:</b> Bangla text</li>':'')}
+function size(){for(const id of['old','new']){const f=$(id),b=f.parentElement,w=id==='old'?390:+S.width,H=id==='new'&&w>600?1024:780,a=b.parentElement.clientWidth-12;if(a<=0)continue;const k=Math.min(1,a/Math.max(430,w));f.style.width=w+'px';f.style.height=H+'px';f.style.transform=`scale(${k})`;b.style.width=w*k+12+'px';b.style.height=H*k+12+'px'}}
+const names=(k,v)=>[].concat(v).map(x=>GROUPS[k].o[x]).join(', ');
+function prompt(){const v=D.versions[S.v],p=S.profile,r=rulesFor(p),c=colors(),bad=contrastChecks(c).filter(x=>x[1]<x[2]),lay=layoutProblems();
+ const goal={build:'Build this version as a finished, working screen.',refine:'Keep this direction and do one more critique-and-fix round. Show old and new side by side.',more:'Use this as the reference and create 3 clearly different new versions in the comparison studio.',flow:'Design the app’s other main screens in this same style, starting with a screen list.'}[S.next];
+ return`Use the app-design-director skill if it is available.\n\nTask: ${goal}\nApp: ${D.app.name}. ${D.app.idea}\nChosen version: ${v.name} (${v.file})\n\nKeep these changes:\n${v.changes.map(x=>'- '+x).join('\n')}\nKnown trade-off: ${v.tradeoff}\n${D.credits?'Photo sources: '+D.credits.map(c=>c.text+' '+c.url).join('; ')+'\n':''}\nPalette: ${S.own?'custom main color on '+D.palettes[S.pal].name:D.palettes[S.pal].name}, ${S.theme} theme\n${Object.entries(c).map(x=>'- '+x[0]+': '+x[1]).join('\n')}\nDesign both light and dark themes.\nType must be fluid: sizes follow the screen width and the reader’s own text setting, from 320 px phones to tablets. Long amounts shrink to fit.\n\nImages: ${v.art||'none specified'}; ${VIEW.art[S.art].toLowerCase()}. The screen must still work without them.\nMotion: ${S.motion==='on'?v.motion||'none specified':'off by default'}. Respect the phone’s reduced-motion setting.\n\nUsers: ${names('market',p.market)}; ${names('audience',p.audience)}; ages ${names('age',p.age)}\nApp type: ${names('mode',p.mode)}\nConditions: ${p.needs.length?names('needs',p.needs):'none chosen'}\nView: ${VIEW.lang[S.lang]}, ${S.text}% text, ${S.width} px wide\n\nDesign mode: ${approachFor(p).name}, ${approachFor(p).loud.toLowerCase()} (${approachFor(p).energy} of 5)\n${approachFor(p).rows.map(x=>`- ${x[0]}: ${x[1]}`).join('\n')}\n\nRules, in order of importance:\n${r.rules.map(x=>`- ${x[0]}: ${x[1]}`).join('\n')}${r.warn.length?'\n\nSort out first:\n'+r.warn.map(x=>'- '+x).join('\n'):''}${bad.length||lay.length||clash(c)?'\n\nFix these problems:\n'+[...(clash(c)?['Main color is too close to '+clash(c).name]:[]),...bad.map(x=>`${x[0]}: contrast ${x[1].toFixed(1)}:1, needs ${x[2]}:1`),...lay].map(x=>'- '+x).join('\n'):''}${S.note.trim()?'\n\nAlso change: '+S.note.trim():''}\n\nLook at the rendered screen before calling it finished.`}
+function group(id,opts,cur,pick){$(id).innerHTML=Object.entries(opts).map(([k,t])=>`<button data-k="${k}" aria-pressed="${[].concat(cur).map(String).includes(k)}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;pick(k);draw();$(id).querySelector(`[data-k="${k}"]`)?.focus()}}
+let shown=-1;
+function draw(){const v=D.versions[S.v],bv=best(D.versions,S.profile),bp=best(D.palettes,S.profile),R=rulesFor(S.profile);
+ group('versions',Object.fromEntries(D.versions.map((x,i)=>[i,esc(x.name)+(i===bv?' (best match)':'')])),S.v,k=>S.v=+k);
+ group('swap',{old:'Old',new:'Redesign'},S.show,k=>S.show=k);document.querySelector('.phones').dataset.show=S.show;
+ $('palettes').innerHTML=D.palettes.map((p,i)=>`<button data-k="${i}" aria-pressed="${i===S.pal&&!S.own}"><span class="sw">${['hero','hero','pop','pop2','bg','text'].map(k=>`<i style="background:${p[S.theme][k]}"></i>`).join('')}</span>${esc(p.name)}${i===bp?' (best match)':''}</button>`).join('');
+ $('palettes').onclick=e=>{const b=e.target.closest('button');if(b){S.pal=+b.dataset.k;S.own='';draw();$('palettes').children[S.pal].focus()}};
+ for(const k in VIEW)group(k,VIEW[k],S[k],x=>S[k]=x);group('next',NEXT,S.next,k=>S.next=k);
+ $('profile').innerHTML=Object.entries(GROUPS).map(([k,g])=>`<h3>${g.t}</h3><div class="row" id="p-${k}" role="group" aria-label="${g.t}"></div>`).join('');
+ for(const k in GROUPS){const g=GROUPS[k];group('p-'+k,g.o,S.profile[k],x=>{const P=S.profile;if(g.multi){const n=P[k].includes(x)?P[k].filter(y=>y!==x):Object.keys(g.o).filter(y=>y===x||P[k].includes(y));if(n.length>=(g.min||0))P[k]=n}else P[k]=x;Object.assign(S,rulesFor(P).view)})}
+ {const a=approachFor(S.profile);$('mode').textContent=`${a.name}, ${a.loud.toLowerCase()} (${a.energy} of 5)`;$('approach').innerHTML=a.rows.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}
+ $('warn').textContent=R.warn.join(' ');$('rules').innerHTML=R.rules.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
+ $('newcap').innerHTML=esc(v.name)+`<span>${esc(v.short||'')}</span>`;$('why').textContent=v.why;$('changes').innerHTML=v.changes.map(x=>`<li>${esc(x)}</li>`).join('');$('trade').textContent='Trade-off: '+v.tradeoff;
+ size();$('palwhy').textContent=S.own?'Your color, with partners from '+D.palettes[S.pal].name+'.':D.palettes[S.pal].why||'';if(shown!==S.v){shown=S.v;$('new').onload=()=>{paint();$('prompt').value=prompt()};$('new').srcdoc=v.html}else paint();
+ $('prompt').value=prompt();$('said').textContent='';try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+$('replay').onclick=()=>{if(S.motion==='off')S.motion='on';shown=-1;draw()};
+{const q=D.research;$('research').hidden=!q;if(q){$('points').innerHTML=q.points.map(p=>`<li>${esc(p.text)} <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a></li>`).join('');$('decision').textContent=q.decision;$('rdate').textContent='Checked '+q.date}}
+$('credits').innerHTML=D.credits?'Photos: '+D.credits.map(c=>`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.text)}</a>`).join('; '):'';
+$('own').oninput=e=>{S.own=e.target.value;draw()};$('note').oninput=e=>{S.note=e.target.value;$('prompt').value=prompt();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+$('copy').onclick=async()=>{const t=$('prompt');try{await navigator.clipboard.writeText(t.value);$('said').textContent='Copied. Paste it into your chat.'}catch{t.focus();t.select();let k=false;try{k=document.execCommand('copy')}catch{}$('said').textContent=k?'Copied. Paste it into your chat.':'Selected. Now choose Copy.'}};
+$('title').textContent=D.app.name+' redesign';$('idea').textContent=D.app.label||'';$('old').srcdoc=D.beforeHtml;
+const RO=new ResizeObserver(size);RO.observe(document.querySelector('.left'));
+function start(x){try{x=x?.profile?x:JSON.parse(localStorage.getItem(KEY))}catch{x=null}if(x?.profile&&D.versions[x.v]&&D.palettes[x.pal])Object.assign(S,x);$('note').value=S.note;if(S.own)$('own').value=S.own;draw()}
+start();
+window.studio={D,approachFor,GROUPS,VIEW,rulesFor,best,contrastChecks,clash,layoutProblems,prompt,set(o){Object.assign(S,o);draw()},get:()=>S};
+}
+</script></body></html>
